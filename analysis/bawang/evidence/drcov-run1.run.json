@@ -1,0 +1,92 @@
+{
+  "tool": "drcov",
+  "after": 0,
+  "for": 0,
+  "run_seconds": 220,
+  "ifilter": true,
+  "max_trace": 1073741824,
+  "hold": 20,
+  "cmd": [
+    "C:\\Users\\Y\\Desktop\\ART\\.artex\\tools\\dynamorio\\DynamoRIO-Windows-11.92.20784\\bin64\\drrun.exe",
+    "-t",
+    "drcov",
+    "-dump_text",
+    "--",
+    "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "-NoProfile",
+    "-ExecutionPolicy",
+    "Bypass",
+    "-File",
+    "C:\\Users\\Y\\Desktop\\ART\\.artex\\samples\\bawang\\41_auto_drmem_20261129-203422.ps1"
+  ],
+  "started": "20261129-203422",
+  "drrun": "C:\\Users\\Y\\Desktop\\ART\\.artex\\tools\\dynamorio\\DynamoRIO-Windows-11.92.20784\\bin64\\drrun.exe",
+  "license_present": true,
+  "local_dll": true,
+  "dll_url": null,
+  "pid": 42032,
+  "base": "0x1d500000",
+  "finished": "20261129-203802",
+  "summary": {
+    "files": [
+      {
+        "path": "drcov.powershell.exe.42032.0000.proc.log",
+        "size": 27121510
+      },
+      {
+        "path": "drcov.wevtutil.exe.40280.0000.proc.log",
+        "size": 613921
+      },
+      {
+        "path": "drcov.wevtutil.exe.43308.0000.proc.log",
+        "size": 613255
+      },
+      {
+        "path": "drrun.stderr.txt",
+        "size": 0
+      },
+      {
+        "path": "drrun.stdout.txt",
+        "size": 51
+      }
+    ],
+    "bytes": 28348737,
+    "tool": "drcov",
+    "base": "0x1d500000",
+    "coverage": [
+      {
+        "file": "C:\\Users\\Y\\Desktop\\ART\\.artex\\samples\\bawang\\dyn\\drmemtrace\\20261129-203422-drcov\\drcov.powershell.exe.42032.0000.proc.log",
+        "size": 27121510,
+        "bbs": 718832,
+        "in_image": 144873,
+        "targets": {},
+        "note": null,
+        "modules": 85,
+        "first_abs": "0x1ad1077c",
+        "last_abs": "0x7ffb26cc81e7"
+      },
+      {
+        "file": "C:\\Users\\Y\\Desktop\\ART\\.artex\\samples\\bawang\\dyn\\drmemtrace\\20261129-203422-drcov\\drcov.wevtutil.exe.40280.0000.proc.log",
+        "size": 613921,
+        "bbs": 16481,
+        "in_image": 0,
+        "targets": {},
+        "note": null,
+        "modules": 21,
+        "first_abs": "0x7ff6fa401010",
+        "last_abs": "0x7ffb26cc81e7"
+      },
+      {
+        "file": "C:\\Users\\Y\\Desktop\\ART\\.artex\\samples\\bawang\\dyn\\drmemtrace\\20261129-203422-drcov\\drcov.wevtutil.exe.43308.0000.proc.log",
+        "size": 613255,
+        "bbs": 16463,
+        "in_image": 0,
+        "targets": {},
+        "note": null,
+        "modules": 21,
+        "first_abs": "0x7ff6fa401010",
+        "last_abs": "0x7ffb26cc81e7"
+      }
+    ]
+  }
+}

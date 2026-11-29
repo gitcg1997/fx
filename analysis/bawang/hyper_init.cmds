@@ -1,0 +1,12 @@
+# HyperDbg init commands for hdc hold (run AFTER a reboot).
+# Usage:
+#   cd C:\hdbg
+#   .\hdc.exe hold --file <this file> --poll dyn\hyper.cmd --interval 500
+# Notes:
+#   - Do NOT use `hdc.exe load` (its one-shot self-test leaves a half-terminated VMM).
+#   - Replace <PID> with the powershell.exe pid from dyn\pid.txt.
+#   - HyperDbg script registers use the @ prefix; $pid/$tid are built-in.
+#   - MessageBoxW hit: dump args and stack, then continue (no dialog suppression here).
+!epthook user32!MessageBoxW pid <PID> script { printf("[box] pid=%x tid=%x rip=%llx ret=%llx rcx=%llx rdx=%llx r8=%llx r9=%llx rsp=%llx\n", $pid, $tid, @rip, poi(@rsp), @rcx, @rdx, @r8, @r9, @rsp); }
+# Failure continuation (base is per-run; append dyn\hyper.cmd with base+0x142D64A):
+#   !epthook <BASE+0x142D64A> pid <PID> script { printf("[ret] rip=%llx rax=%llx\n", @rip, @rax); }

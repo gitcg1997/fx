@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Sun, 29 Nov 2026 09:18:39 GMT
+Content-Type: application/octet-stream
+Content-Length: 33108
+Connection: keep-alive
+Last-Modified: Mon, 02 Nov 2026 14:30:38 GMT
+X-Mf-Cdn-Cache-Age: 1979788
+X-Rgw-Object-Type: Normal
+X-Amz-Request-Id: tx00000ced0e29c2c5ab9b8-006aebdc5e-a6c0-zone
+X-Mf-Cdn-Via: 4.6 alnsy7y00p6000540
+X-Mf-Cdn-Cache-Status: hit
+X-MF-CDN-RequestID: a34ec609-b955-4f81-89d2-44c7bd3244e3615dbfe0adc
+Access-Control-Allow-Origin: *
+Access-Control-Max-Age: 604800
+X-Content-Type-Options: nosniff
+Server: X-MF-CDN
+Content-disposition: attachment;filename="41.ps1";filename*=UTF-8''41.ps1
+Accept-Ranges: bytes
+
