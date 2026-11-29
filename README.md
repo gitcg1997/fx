@@ -1,7 +1,9 @@
 # 霸王 / HAP `41.dll` 动态分析进度
 
 状态日期：2026-11-29。工作台：ARTEX（`https://github.com/gitcg1997/ART`）。
-本仓库只保存**分析产物**（报告、脚本、证据日志），不包含样本二进制、内存 dump 或卡密。
+本仓库的 git 内容只保存**分析产物**（报告、脚本、证据日志），不包含样本二进制、内存 dump 或卡密。
+样本快照（`41.dll` / `41.ps1` / `SHA256SUMS.txt`）单独放在 Release：
+<https://github.com/gitcg1997/fx/releases/tag/sample-20261129>。
 
 ## 一句话结论
 

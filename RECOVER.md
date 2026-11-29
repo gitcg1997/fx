@@ -19,22 +19,34 @@ Copy-Item .\analysis\bawang\* $b -Recurse -Force
 
 脚本按“与 hooks_*.js 同目录、dyn/ 在旁”的布局读取文件，保持上面的层级即可。
 
-## 3. 恢复样本（仓库刻意不包含）
+## 3. 恢复样本（GitHub Release）
 
-- 加载器：微信文件 `霸王新代码(1).txt`（用户本机 WeChat 文件目录，路径含个人 ID，此处不记录），
-  将其中的 PowerShell 内容保存为 `$b\41.ps1`。`run_dynamic.py` / `run_clean.py` 会基于它生成
-  `41_auto.ps1`（把 `Read-Host` 换成 `$env:HAP_TEST_LICENSE`）。
-- DLL：首次运行由加载器从
-  `https://1860335873.cdn.123clouddisk.com/1860335873/Client/41.dll` 下载（当前 CDN 返回 403）。
-  若本机仍保留 `orig\41.dll`，校验：
+样本快照：[`sample-20261129`](https://github.com/gitcg1997/fx/releases/tag/sample-20261129)
+（公开仓库；`gh` 已登录即可下载，不依赖 CDN）。
 
 ```powershell
-(Get-FileHash "$b\orig\41.dll" -Algorithm SHA256).Hash
-# 期望 0759264f649ffda859593363ee607f272fa21bcf82bea262aec42122671013e6
-# 大小 30,611,456 B
+gh release download sample-20261129 --repo gitcg1997/fx `
+  --pattern '41.dll' --dir "$b\orig"
+gh release download sample-20261129 --repo gitcg1997/fx `
+  --pattern '41.ps1' --dir "$b"
+gh release download sample-20261129 --repo gitcg1997/fx `
+  --pattern 'SHA256SUMS.txt' --dir "$b"
 ```
 
-没有本地副本时，只能在 CDN 恢复可下载后用加载器重新取得；不要改用来源不明的同名文件。
+校验（必须一致，否则不使用）：
+
+```powershell
+Get-FileHash "$b\orig\41.dll", "$b\41.ps1" -Algorithm SHA256 | Format-List
+# 41.dll  0759264f649ffda859593363ee607f272fa21bcf82bea262aec42122671013e6  30,611,456 B
+# 41.ps1  98b697573c17e7f984553119716c98d42d83a22577abd5445cfcddb272de98a4  33,108 B
+```
+
+`run_dynamic.py` / `run_clean.py` 会基于 `41.ps1` 生成 `41_auto.ps1`（把 `Read-Host` 换成
+`$env:HAP_TEST_LICENSE`）。
+
+原始来源仍在微信文件 `霸王新代码(1).txt`（本机路径含个人 ID，不记录）；CDN
+`https://1860335873.cdn.123clouddisk.com/1860335873/Client/41.dll` 当前返回 403，不再依赖。
+不要改用来源不明的同名文件。
 
 ## 4. 恢复工具链
 

@@ -8,6 +8,8 @@
   → 在 `powershell.exe` 内 manual map → 剪贴板握手 → TCP 登录 `103.99.106.69:16000`。
 - `41.dll`：30,611,456 B，sha256
   `0759264f649ffda859593363ee607f272fa21bcf82bea262aec42122671013e6`（本地 `orig/41.dll`，CDN 现 403）。
+  样本快照可随时从 Release 下载：<https://github.com/gitcg1997/fx/releases/tag/sample-20261129>
+  （`41.dll` / `41.ps1` / `SHA256SUMS.txt`，已回下载校验哈希一致）。
 - 请求 384 B（4 B LE `0x180` + 380 B 载荷），响应 388 B（`[12B 零][376B 高熵]`）；
   应用层加密，响应无可读状态码。
 
